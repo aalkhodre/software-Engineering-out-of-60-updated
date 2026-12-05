@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="صفحة عرض درجات الأعمال لطلاب مقرر هندسة البرمجيات.">
+<title>درجات الأعمال لمقرر هندسة البرمجيات</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#fff;--ink:#1d2433;--muted:#6b7385;--pri:#1f5fbf;--line:#e3e7ef}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;background:var(--bg);color:var(--ink);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px}
+  .wrap{width:100%;max-width:520px}
+  h1{font-size:1.45rem;text-align:center;margin:0 0 6px}
+  .sub{text-align:center;color:var(--muted);margin:0 0 24px;font-size:.95rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 2px 10px rgba(20,30,60,.05)}
+  label{display:block;font-weight:600;margin-bottom:8px}
+  .row{display:flex;gap:10px}
+  input{flex:1;font-size:1.1rem;padding:12px 14px;border:1px solid var(--line);border-radius:10px;direction:ltr;text-align:center;letter-spacing:1px;-webkit-user-select:text;user-select:text}
+  input:focus{outline:2px solid var(--pri);border-color:transparent}
+  button{font-size:1rem;padding:12px 20px;border:0;border-radius:10px;background:var(--pri);color:#fff;font-weight:600;cursor:pointer}
+  button:disabled{opacity:.6;cursor:wait}
+  .err{color:#b42318;margin-top:14px;text-align:center;min-height:1.2em}
+  #res{display:none;margin-top:20px}
+  .name{font-weight:700;font-size:1.1rem;margin-bottom:14px;text-align:center}
+  table{width:100%;border-collapse:collapse}
+  td{padding:12px 6px;border-bottom:1px solid var(--line)}
+  td:last-child{text-align:left;font-weight:700;font-size:1.1rem;font-variant-numeric:tabular-nums}
+  tr.total td{border-bottom:0;font-size:1.15rem;color:var(--pri)}
+  .msg{margin-top:16px;padding:14px 16px;border-radius:10px;text-align:center;font-weight:700;line-height:1.7;display:none}
+  .m1{background:#fff7e6;color:#8a5300}
+  .m2{background:#e8f1ff;color:#174a96}
+  .m3{background:#e7f7ee;color:#11663a}
+  .m0{background:#f1f2f5;color:#454c5c}
+  .oath{text-align:center;line-height:1.9}
+  .oath .ar{font-size:1.15rem;font-weight:700;margin:0 0 6px}
+  .oath .en{direction:ltr;color:var(--muted);font-size:1rem;margin:0 0 20px}
+  .btns{display:flex;flex-direction:column;gap:10px}
+  .btn2{background:#fff;color:var(--pri);border:1px solid var(--pri)}
+  .sec a{display:block;text-decoration:none;text-align:center;padding:12px;border-radius:10px;background:var(--pri);color:#fff;font-weight:600;margin-top:10px}
+  .hint{color:var(--muted);font-size:.9rem;margin:14px 0 0;text-align:center}
+  .back{background:none;color:var(--muted);font-weight:400;padding:8px;margin-top:6px;text-decoration:underline}
+  .hide{display:none !important}
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>درجات الأعمال لمقرر هندسة البرمجيات</h1>
+  <p class="sub" id="sub">قبل عرض الدرجات</p>
+  <div class="card oath" id="pOath">
+    <p class="ar">أُقسم بالله أنّي أنهيت الاستبانة</p>
+    <p class="en">I swear by Allah that I have completed the survey</p>
+    <div class="btns">
+      <button type="button" id="yes">نعم، أُقسم بالله أنّي أنهيتها — I swear</button>
+      <button type="button" class="btn2" id="no">لم أُنهِها بعد — Not yet</button>
+    </div>
+  </div>
+  <div class="card sec hide" id="pSec">
+    <p class="ar" style="font-weight:700;text-align:center;margin:0">اختر شعبتك لتعبئة الاستبانة</p>
+    <p class="en" style="direction:ltr;text-align:center;color:var(--muted);margin:4px 0 6px">Choose your section to fill in the survey</p>
+    <a href="https://docs.google.com/forms/d/18XYF-YvkZ2bTyOhDM7pdVpnu5MzzcnVVG5cqr2nZ2DA/viewform" target="_blank" rel="noopener">الشعبة 2483 — Section 2483</a>
+    <a href="https://docs.google.com/forms/d/18XYF-YvkZ2bTyOhDM7pdVpnu5MzzcnVVG5cqr2nZ2DA/viewform" target="_blank" rel="noopener">الشعبة 2484 — Section 2484</a>
+    <p class="hint">بعد إنهاء الاستبانة ارجع لهذه الصفحة واضغط «رجوع» ثم أكّد.</p>
+    <div style="text-align:center"><button type="button" class="back" id="back">رجوع</button></div>
+  </div>
+  <div class="card hide" id="pGrades">
+    <noscript><p style="color:#b42318;text-align:center">يجب تفعيل JavaScript لعرض الدرجات. افتح الملف في متصفح مثل Chrome أو Safari.</p></noscript>
+    <form id="f" autocomplete="off" onsubmit="return false">
+      <label for="sid">الرقم الجامعي</label>
+      <div class="row">
+        <input id="sid" inputmode="numeric" maxlength="12" placeholder="مثال: 451000000" required>
+        <button id="btn" type="submit">عرض</button>
+      </div>
+    </form>
+    <div class="err" id="err"></div>
+    <div id="res">
+      <div class="name" id="nm"></div>
+      <table>
+        <tr><td>درجة الميد تيرم</td><td id="m"></td></tr>
+        <tr><td>درجة الكويز</td><td id="q"></td></tr>
+        <tr><td>درجة المشروع</td><td id="p"></td></tr>
+        <tr class="total"><td>الإجمالي (من 60)</td><td id="t"></td></tr>
+      </table>
+      <div class="msg" id="msg"></div>
+    </div>
+  </div>
+  <p class="foot">صفحة رسمية لعرض درجات أعمال مقرر هندسة البرمجيات. لا تطلب الصفحة أي كلمة مرور أو بيانات شخصية، والرقم الجامعي يُستخدم على جهازك فقط ولا يُرسل لأي جهة.</p>
+</div>
+<script>
+(function(){
+  "use strict";
+  var D = {"s": "pP7SDsM6XfJcQJyZidy8dQ==", "i": 100000, "r": {"eaefdfdfed12ce844b96ac74": "45zSRspxXFdvbcPOmu9K3tiLs4RdK0JkT8DCignbPSaWPQD05pPhZlAZioouLkpD8gUgRRcqPYsMfi294YZt9gNqlaO9gadHNajqwI5gw8CDaqhR69l5UOrTIX78cc1xrHQTjlR0mYN0uu+r", "f30731450bf4b666366dbafc": "hOZSm4EIgB+Iv8Z8Hq4rmJQFCUd6stoPs6EejbsiDGFgkFUDb2UxgUdXKytU37PMokl6OZ0gAQUUWQZBu3I0BQFFrY1xogCqE4DA78BXBnHQ0yVSYdrFn7y92KrSXhMG8XNP4RRlYw6OXCiEVP+5Jswigw==", "5e924c33f090e575413e1923": "NsXlbTIdlZwUVUHwhEWYDwx3YV4idCbY1OXw5UJf1yVbRVXRiR6/4NDM5me6gFNQPXvB10EgvpObrdA5nFWUi0pc5JKugJropVK9xqq8aEOYR89jod2aCWJFz89LvmS9l46oqMSLiLiLcyiHGdUyIBTTVX0BlgV9", "9c9679ba71192db547e67f3e": "Pj8yz9BmITThmuvl6MTiMQCVuOoVTPxsppAN3nHoZza1GSy1zG7wXCpqtmYKS08FvuFhFztOC885nzzZPNEwk2mGA78g930EaQVq0YgyrtokTr02/7Pmi8RxsKen3cc2LqmFZCDH0a4VToRyQNh8", "be12bbb66f246e2cab1534c5": "4CJWUMWBMp5rG6oELX+ht5HAz3QldPIwITMERgRYOHv+j8UtWj1PVEbhEqbZzDdQ0cfY+LaQkq3EVVnA0rsD+WAa6Gxrlwga1QehJL/4RSR8oaf4qe4xFZRfQ9n973alKnWwPElNNcpR74KfTvNsESwAaq7wJ3UiplVSRbpWaDKdLmnCTrZl8Dgn4qFxwEOlqIGSfEZYjBL3MJbc", "b4607d5a9c4732a1ae833167": "7b92CCZQm77wsC9Q9XbM18sBq2V/tLpGAIboi7dNJSCVT+avcXCR6Uzc03DBAgEZSMsf4csuYoqy2PFKiQ9Z+tnqs9Na39ingot2Ox68qweAv2j+tc01tb9pM1W1ekGNs60eJGmutfrvCZP0HHZc8b7ZPQ==", "bbe62a8c032a567fabe45ad6": "3drFOy5XcGo/MRmBfcdkXgWp26lltQql6/f0Lx6oqBzbKpJlYX54ueZlT5ziB6RWhg4MxiMuJsV5mWCJYttnjZHgJ1ZHxv9uSIWWRfNijL1teBL/7fhzFqV0VoZv9lyffTVSLPn1yOIeuWFtzooxMLWOYOP6", "af3a99ca5af26f26bdfd731d": "dYAtxj/nFFV4QAdJ/wjDL38xl4O34DrRi0ZAZAOczXYBjJS1oVE5DmmzFGA/trDCrDObWVj7kifYnRf2gAVeLYnex9nUUMcVXzf6rLsDse+aU5GJvBV/DwVwtfQk76MdzLcuqRyE", "7c0f499b6be31676da7d226f": "66EKfChL+ZCW9+wn8owuR8qkF0CJG8yp5QJ/rbZe1n05YNyqvOTNY9l6Pu3cDXABAwIEzpb8wNU6bFnNVCeF8O9dRCXRwMzEvxciv+vX7SY999nooSTCBKR/h5FI8T0qPgotzAkLG11BrFPX70PUbDD4t7ROox3iW8ti", "4aeaae8854053ed2882241a4": "56z8T1q09eVIFM77RbPqofaloNc/GKqm/QSX4brws4ZrGzh3TqeVv/p9y1tg3DaJtC7/tVOsY11HV34XC55MVuwz0B1jlitCca2iD7HMnMZIXcfSvn+A8qDWpmER2gMWezyMdJAQ", "8f365240198bc8f0afe709b4": "522CwNyP4PjcUxZojROEHLfq0VU4imtGcdaqHZ2JZkrXGs0NnSsbb/fc8cEqQKeHCvcOpRY0l9WI7lb7jV0FHE0U+r8PIlTahED/aAPHX1dZ+zJJ/hUyWxkQTsFqWwgAOqPikOfWARMuhs0Bqa7M", "9354b24db13ee5c9aaaca9fa": "rtg9FEwSbg4RxeeTYssoDQzRwN3QBP16J00ykVa8CJpw0eME4QVWQAGdDxcLjAHbO3fxDV+UuG4zFPxFpb0QoPlLOA08DqQFxT8vQAFqkWOF0MRCISZJe5jFLKWuWXOADDTTVHuNkH2Nx4rVEVL2KVqDdhNEHHQRkGRgGZAKqByGUxKw5IMTog==", "1cbc03b53d22e4e5db23f070": "eJcycgbl8ykj/wKlPHFby9d9sLPNlhUi61UEjsRWMKoK12xYyUusGITy+r5mlWYhpFqvURuoSo1P10PFFVjlsJpQsBTBlI/cPNXlo2c6a+gnqKHRvSCLohDZgymiXu/cmqar2Wctk+SyW2l4BsQQausrwxFPYZOqr6/HGjR8ijT0IsyI3p7Q3g==", "5fa1e20be73d7ce3aa8f7c7c": "kvsDvz7BTcaM/O03HJsN3/kH1P1dshfzJ3uEXqib9a0W3BgfWp5wBSsaTSgCrQtv9lHlpqHPxNMrIg85ExZ5R4JKqbtGRHCNwYGvmfqWt8PGGmM7ZBD8d9Ya2IafRxE5s1VyGerPYHMKi7it1u4HlyU3EikKmNHv", "1ab54874f3381aeea40ce38a": "05+930RLWaykFWo5kJpJuYMwUSMy0SV1CoOWhKojGcz7OMxwNKPMtEvSx/PbjsdsvWMEH742wqbVHNpVdCekG1axs5+JL0UEvWIN6ZH4RdVXasthB8ohizKi9rlo5/Vh3frFb46E/vzx5KZBiG++cqOsNlYauf1vuR97vDX+mMctussKZOSYEr2j6EOifMTPPIaLlRdWUHE=", "17f857f8f19f69739b666f87": "iwgLBJHxaesvvSnieiFphzB6dqx4I2Uv9Zezyuon9pWlwnRz95/pC6Gk/yuugF8UN0wbtv0RHLHxltvR4xS80hAa7C6hPThCJWJunu/X9Xi6iaRckaJBcCgUc+aTkm0DNYjh5KfSZwl1nkhPLf4XX0d1", "4b4bc600014a2ad3896ed67b": "ntZfnoK5cmQlXpFz/ezZQd0pcVMWVKE3TCbNg4lzbyZu6YOUHsl3iDEqeQG7aRFwFymTjzbtq4lEI8x6F6QmMlpOjRMjNaccu9B44WuWmyVs0OKARZSS6uyLiNqTc1RqKVv0sZMlHwXP1EhxD9DMzTTmylAkrWnlwrn6ukU8GJa6l4f6fXonfeSPjUrlVA==", "7877ab9228eb6a66aa0c8547": "+hGiNn8PsPcS1IrRL0bt0tkK1XpfP0PMrJVNis9vpKc8PlahDFf9HBGT7B6UzCWco4wk71UQ0DIsU5T3hNLdS4Py8V2sLJJMLYS+dCq80+ZDo00eXAkseT9mlLg7AegRoW08uJlj5ZgR33Jx4ZG855U0F0Cc", "18d09067b78d1d3fe61879f9": "yjouSD0OCXNTPQbo4mqrBSsHXvzjTfU/evqf3LFKhv//7hYZh1IHcgCPAVNbG2DyHFuHsYAlh2ZlRi8oUN5HMpcDJJwJlD6yzJN1ude1+Ao08v0kVs8woIQYcCgJf5ty6O8F49edtGaZWTXBOgLyzrY=", "4a33423306e62abc73c02187": "ksu4B5uiWwT54othmYgFTS4KMQDKkFwe+8dIY9vltQBipfwNrJc2/1gwuopPxUx/551DT8OnZwNO5cLfAwirSQ386JYGxt59y7tSc29IlXK/GCrhieIfwOtnvM5M5vZ4xBg/cM2ZVkidfAgddKWrmuqKumGp7Qiv1hzi57P2uksHtYbhiAVF3Rr4Wg==", "8e58a157b07a4afd81acc63c": "FAspSOYbgOzTIyPbD+UrXHrnQA5mwLPWbbByND06KrlXJh6KoQ4oaGvq0SqFJt3Po7JTxArb+gwpVp991uVEZgk9fdUqUrLJiEMywblOAlxTYfw1725TcltNdrqF40rPF2m4BNhni5G0ExGToBTp4WBAhaA=", "a8d77b4a32e82852caab58cc": "NwPFdFhM7F0HEXQie876046uV8I6QjMJsAZDgk095W4HL2kBpm+cZb5mx8/wz0kDXGwx0RHb5/t02x42xmAhuGKLOGsW51kSgrN2ZTqS+H8JtlHpz1ikvizvpcszhvfM8FdUUVcXBWnpAkHDRCd5Tz4=", "c2807adfe318aac190b7dbe1": "GfRzlrh8adMD1nWn6z20WJMpruwjE3AJtYj4nRYNMHgWvoJ/ZknOPjOgCFJm3PaGCmrHQIZ4+nT3HeTpNRG2b5m9rTEbA6YUQnRBArR/NJKbzfrxL0JYoXv/0ed7eQUCCbh45g+J0KKWVxdmugJ9rvanxFPceuZVYY10XHApRVqN2PrXXbm9ipU=", "63a5950cc36ad26bbe483205": "Ge0hFVrIPF2ZTU2nTXlM0oOsS/vmOOnpCGuuuI5UTg1JnIXzU8HZ8fYCZ+Op8ItqzgzpbaVv6kzMlTy7tKsKMJwUeGc7izjqrm8cLyea+xnAZqK7nyPHIJSbiAX9TXVNbMg3GbLlDQxULpA34U55sucMkZB8XyhEMs/DZzHY7kc1", "e82cf3e112c62fd7f94e6dbb": "XU9iLtLBlcrT5o5qAvdU9V4skYqSIL+lz2sPy2YNaffhTKh8uartpVCiLSW+BnnPLMBVwLPCE9d8RvupphGTK0KH7NMFhQ+kOFKVnRGShlHNmO8ZvZEFpI2CR4IeN4juzHd6S1kFrms5qns/TFHOLwiGPlgFdJzwz+o02xtK", "3ad1ec63640379478ed91b6c": "eSBQKauXGMQ158AqAuJ1nRdBQVISCUWZBn934SzLhnZN42i18EEfJ16bLB30fLgmhUe+7sZDVeaeWGG511MegsnVnDD7ktl4Z0b0Dd/eZj2NNwRJPOn7RWuFWFPYeeSA5YzNgKgUFV+bXfv/fVbD1d/KZ5x2dQLM6i4ldiVVYkH1a5ctd91EdhZWW7JJ6x7zGXubfmfFUkGU///lGUrGq/CY7rXxb047YFlAWU0=", "4864b31ec8831be62e413094": "RbsuNMzBGBjhJRGz8KqmLAbnBIDULNo7LqUHzqPL9shOMYUIbSZrBGrW0o5rCOpbSpZgJlz7Q8+AKMzac8rNeAcrHY9KG8erCI+RGPrhjHjb9xRvOhoVuWO1b4d2lSnzBZ6vrIXagAE9HxKMMPw8szClsucPxFj0vJjslqNjHyOME7D2c4e4pmdbgtU=", "1ef56a61c5f35157182a1285": "s/qyUiJmwvOMFtSsa1M1aFznDX1/xPjLh8cw18EGlqgCwvPVvgzESe1PpG2xTJiiapHC/JNLbwc1pSD+0ZbZX/tm73ODyn2mHxOuPcodrrze9VXgc0iGtDRJBIDH9glb954pNombJBciwrw7Bqbw8nWPGs1wAMMNxW/7QGgJMyj6bA1uzhX+ZwP/yYBUJg==", "e0e6ef408e544fea91deebc8": "38v5utCrxr6zA8ZfiWP1xcEXyM67Vj4n5tK39jQzjw+BLtpP8Ly9NoPWVtkZbmZ5kzfvxEHs56HsROA6lmAmp8hZMRI3WF1Gp6QSZT5k7AA+gyyTnxQsPS4X3eQo7/RmU4Oi783CopjecQ==", "5932027efc229c830e0934b4": "SLqfhtgGMn90NmFHtmbdaGDvYtwZsFTlnt/W8NgKyAzOXEf3/RaX+meq5D+5IxWeteQkyfuo5kiQTqwGLssQOtzhE7Elnr83UT5KSPcragBJ9I6Tny6kykl4A02Edp7bPuj5uCHp+E4+ARLkKRJbAzcC", "088f63bca61c0904af0e73a6": "AUaVkpDviNBE2lLBqiw28RSTyd7Wbhda17bpJYQANYesWe1g7zK1k95r8xtSEgvK/xFp2Pwm1RrdyJxBHfCDI6h8cLRD4U5ESh5DfovHHw+zDpA3zcWErYmDUBqM6UxLEihHXnYIjL3xzNexxjBkFXay2Eiyg54+lCmBFg==", "8f443e7a6b4eb2991dab2199": "x8E7ZvFssI8e+ZokK093ET2BixVpkOFcBY0JKwfWjYmWgcv2XbJlVcjUMXZNBOjDmXLTGa/ioV7R6rfRhKNKJ/Xb6eCc7e8LRbdMUmTVkKVgN6TnJk9u5u6mGFlGaSg=", "453f948e7c7fa95636ef03e1": "JRsANExHJ8/niMSYWP5pbFu28Jg2pSWQHIHhCoCHw50P7cV2F/lpALGeBrIthzsY7nxdVoNI1T58vbs1OPn+TTvEJGy1Y25Cod/47s4uBSu3tJ+TMLrlm4MNeW69zTCIQQTRctEb/Io367DiOEdnqqB0GHScWDmFe2RBUvaI6KoDmWvMIpRPOA==", "efe411349319a4a20bb96e75": "2MuKp6lnGOfeHMlcoDuVY7+fenXm4ME3H+z9SNeRBIp3zq0Vu1hYK0nrjyxAXtHaytQ5uQf2xRyuy2twp9NX7R3N6yudQRpSaqJSddrELd2jchZaVwfZzkeg4+1OiecatBh4a302SGnRi7sc5jFZijLJuAdYTo1asL+X2tzmE7auNOUKufse/gjDcyt8XVSDT6WW1SXJsgzqPA==", "a5f9a7d121fa607b9e258817": "pxswHGD52ZktIZmZAc7ZIsoiS6r85nYkkwzL+uMV/068B4wOy4yladDhpk1O6M45LB7P3fsxEKCmhXq+OB9ehOR2HyqjsEaBQ8NnjuzTTojRxeCMkzpy/fBjoFE2NGzhQbaQtztfrvYR2DjaTDWsvwRftFXY+EUqCNuDXSw3LA==", "de1d204fe1f8d8122c73e515": "XbUmsq56sjkZ/t5lknBR1JmU1E1MNK56E50rFRzMTgJXoalyuxTT2nrO5kjvjeLn8em6gLbIDcK+LSHSxudNoVlx8/oGkmvdJZrSvgYUSPsLPRpZbDer/7yfd3xy5h6Ihypp3rquyX+zUK7UwI6Y", "b28f70fce7ecc7cc43baa6a4": "48VLgZbPr6Z8E0AARwoGVjMeSHJO8f124KVUNCqJ8TbivbogTPbCEWV6iz/Tw7vcyiSg70BOBEH8IFvIIYSuZaTwBdR4D6ZEXzkT7lge8AEGYtJ+cZcaIzmr6mYcVpzbHPgQJD3AqN8rVDrYHTlvVj5F1izcN4u+uwVN5wzvrfR9Xw==", "a12741af8eee3a2492aef679": "btpwu3KMqIZe+Ooi1QzidAXNoRZo8hyq8xUwIiAonJvwcq6D9xHtyl72gKd6uPqgB19sXOsoqQF7SRMPAOcVLdcTVuQRTEI3zH3vCzy1s+QQT4AlqYJMGtmECmlNZ9WG/lQTHQE50BKN7EvSOR0yrN0D4GiA/Nigz6DQR6R0lmDyNT3BJF0=", "9fe0ae56e725b8926f870169": "JqWy1y4fYLTvY7Q7QUQ3B28DZ27vWY8Y5b+m6e+c2arp6SgrnSq+mV3VUyOED2Ncp4arPK02HeBLr6IgZazrU/Eus8miLZhxkhCNBxFq5HZdnkUwO4s8n1DXlEYhx2460AH9aILn9UkG7qUsveRkq6ROdz5k6iS4Zzw=", "bcc2dae0b62abd1d87748c68": "ax6eHdDLC30wu2nQnnMUmO6AsqQD22Ns/BTIoGaEfr11lqv4xNC+0Knz3Gpgn+FI4HsfuP0XOBurtkBx7WEmKZEKNGtboIWj+74tgoUdUZBN/6npFbE1xGkw7EeQqc04FAiZnRtZPu5rFqKvmM3r1cxrWBp2TljqdCPtCLoo", "b635c2ae8e387f5d18eaa960": "83tXqiXUrwX9IkFEaJRWeWwQDBIErQM0UsSKQ/4v9cEU6z6xjSNGXFYei5WGYk4nsAGsG8E254PQEiYp676Y2J9P8IlzPgvQJpdIC5+hylkm/+Gk9V8VsTw0o5bTsnJcOobFSGowG3y70wRXcuivr6LgQcJqAhP5+uO9i1dJm3gAXv4Uhfs=", "b9f2b4cfcfcb2ae1e701eb62": "sKFMAdb2hFuzDeFoG6N3dYLhgnaOsBDUvrNDhX99yWGs06wMD0svEqqXuO7T81XctGvsBmeGNmrBKNraZPAmfTr+Sqmzxub4gtlcHyPD+0uGYrRj4Z8ck4aJM/82geo9eVIu+NQsoNA8BkGP", "5721c15d383009dd5256d5c7": "ALFQLfJGXEC0DjV6bYkAcBluIKB9a7TUidPmRcv14w1zfVm+IVkptbQvXZ0YCxwRm9EANEzPN8Ty3Vdw36byBFbYFTtawgVmmEVXAdlyFUxA4sRyA87rvS0PRC7krkzza7t1qiz2gGmVpicIeruKIPf5oRgQxHU=", "2af0c34659ad69f91809ca6e": "d44u3u48aJUr3fofU4uu3oxy1H9yS3O+pxz9CQ0pVlMMjKHjGRYyyZkFxyFWQs0DJG8TXjw9kHWF6xgYI0npnFs2qkBNN5+1hodzwdycDAwScG7/4lSdSe0t55LrMTs=", "22bdbabaf1b2f79af97b43d4": "W9ql42KR807O1/AnjstBrBSrJRVk6QXr33/74lkok5EuXoAAZWPXUjIzph5gmALl8If8Wgp+gg4zngM74H7N1xYgebjxr6scLAKrPLO55mbOxxNaB/bbAgg5nvre2c95k/ptEQPD8xJ2RCdGG3EH8Enf/mngeu8MAhd5bXqnQXGpt3UM4bPXUglxY8A=", "cec6d254138ed04bae31e763": "UcbB6gH0Rr9I9AvKZnSbPkCOEoOgjm9NmwM2Ski/byPzvCs5KrYX0N7cKKp3A88M/Ov1GxO8SNz7DsFTgvQXe/SJHCA7A0eIWIOqcIl0YheW9NnjKIvxrtmGnMESfLUD0OgGrK/UikN5Zy+YktfzhrPCeXxBMJtbYUOQa+yoNg==", "51138682803491ee4cd13c4e": "1YcTZ0gcDfyYWYpZFpt15mPltuLCLTcQvwe1SmNhLxLiz5yISYY29fGRlxxOBnVWUThKJ26otc00pUs7bIpunAA/sMD68ECE+MbjUQIHv3GClDzQLNd9s3rA/mBOI1pPd1PplI7TwjFcqaZ2Mz1iLt5J3u98YsOYsX/aDHTlelbimBqHOkZpGzE0KMIKYxI=", "8893744ad8691c9ea3a73fe2": "/Y0bFcESQu6Q7bjxLDyv+jgWR46D/zDpq1psNIBc/eDBAWJ+LJe4enreu5/M/NIEMg7RD5fdbad8l/ekjFfq/Cn0NfcOTIVtd3Dru339NFkq+epawB+q/JbGktp9TcFOaJpftTuGsymEJjY0df6L80wKErJCIrTRnoPHkTB8XDHXGrys2vtyfU+x06WcX0M=", "61ec2f6f8f021a11c692b80c": "R7l6c1/CWJmUfyV/xomyG996LyKEpRE5+IlxHCWkoi06WvdRbkUjMi0XpC7bkH3dCeQ9pCXjNgt6hOVcQvyYlVoxqBe9ERTN1fPkmlo6Bv8SyLyXfXhgV0eRIItVaEgY51giatuOd2Fs", "8887875f3907c76ad03888ff": "DuNuLln398yost9XmnEq4F0KwsZuucPCFm/FAez7yyjfLwQ6MxlXMqFNZdyc/njgFQgmm9epyiyAFVCNb9HL/1sVUPGvAZp++N+M2sxJeBQL5bRGLgPD2zb1y1CgnjulrKUPXFk6ii8XxlfMqRFHEGmj6O/BlA==", "d2ff6625b28c6378527dfb19": "ta1pepiLPO7Al18p+Mie+A5T5oJxTZUQObjCq2v0+XjBlMqbD8tTthQYvUPnA5LybPM4tMF3QFW4pVp8iTEJyTuY0vUyMAUGyvlxAwaSoYYoPODCu4EZ4QjMPavtVfc+d6I/qztPXjuqPk+L7uDr2jhQS48eDB3oss8iBnLZQSy289nH07iV7iSSQrZT", "da65de714fe349382f91e4bd": "2vqrWA4hK3hyy8WSJiemhT3Ba4E85K26KGvnThGjVl/EbTV/C37aYge8dlVikREVmg5wBtpEZLldiiPFkNqqs4t5OcqVYMdxHUjVGZQA4DNRCZA53ACW8YU2TN2Sn6BafBE=", "7b352169f6e9d41101f54a70": "3yV0xKsWU/ALDixnMANGuydm+60A1nOt/vkkvbrgUQzWSptpr/YfdczPUwWKwC1uFaEoI4oDKn6HEjvKlBWpIka34JC5kEHrRv0IuFqHRWw2xueIQhlWjCpjICjIQ/dJ7BOMIpFnpSIy1kL/Xpx/r/zSnp94sCB4xDU=", "54b23327d244ef2f62110064": "QZBIJzrksbECtbPnYiZbeYR/InSiTLCgF0F5aIlefbPY91RTPzRb79UPvW7ByCcYizQ/Zm7tmHR4vI4JwtFbIbE5J4FJsmGTlFQRfKbqyCFnhc1jZ2cvs7QdHEYbuR1nJMcI8dRwnS7ZDxY=", "477252b1632a8ab710a5e3fe": "/XsR4iQ/YscpqJLpOVsiqYiQPJwEt12XbnBq0SE4M82M8vq4pK+ZgRS96bN3sBdaK2r4gnxWnjPtks1Ai48WbrjDG6ICTXSLXAOxdTh3hSv8U9eIJzgufVpic0HgVuFVKLJynOXURwUhWlTqb+0GFJ4nR6WNkCv0BCnUh8q7nHYbboc=", "a2d8c7064322db09a5d6ac1f": "cDPYvTOz/9CXnKM3o4uVgG6MvkK0KtpCKpIaHZvXhsUoyw8RYA6C3U9eq4dyj6/ufigtiCk+ItUlIFM9fgWG4VVGj1aAmwnr9Oj7F7uWdGtusRtuE1ezoIob/w7Cs0+pp+qtSm6kWgmu/1Evp/lNmLdNFBvsTEjIQ82tqxBsY6A=", "96deb5f9d0f1bd6f7b7178f1": "il7wQXrzoBDoVq+Xcb7QOQwjyGfFQ35DiMqi+0Kh5yTtz7Yg1oaJfrO+KQcL9P+ChiwXI8hNt0aJri1D/xxeSNGtD15YVr+iHfuZ6zrzpyE3H9KH4bBXm8RssfwqlfmjgNA0LY2OdfEwndh8/dJuIURm6q29mw/4/bumA9DyUQb+CmU=", "072613dd6556f7717af7bf56": "kdrjTKgNb1B/MuNTJYXC5LmzIpkrTnZH7M+wEl/gea3fLpEQAKgNTASkOAmTjWeQr9W4ga7U5m37AywrYdtizg4q07RxpujDSwcgFPBalV1iuQDo268jt2P4mQl37NsZoGR6uRRijOjuwRDqwkhbhAWaBEBT318OAOF+Mgzx0YfIweRsUQ==", "cf9ef80222116c67cc9f9f2d": "MZ/pFUApwYwdrsd4YLhZ0w+88Eo6a0D0905A3j4dIov+tPY8/0h0YJ3FPZP27dX+syTe19xi7vHqV5SEjiMsl3YOUS3DnIH4szY/gESbwTZCoiMeyRCvgVqhgT06CRbxz/5st2sN337iNg7PgA8=", "e0447842319f4ac521ed3b2f": "eG0BT9URatf1tLW8EuSkNTRLuctzDzPYoy6POCOYHhPa+hU06bOa8p/w3mFPX1WpTSM8UIpaklMiCAjc3CD+ZxWF4IEm3fbND90WrHn9TeAbFJtJ93sqQgg96WcraZ9Fs5fIbTsd3Ki9cQLIItRGigGhM5ZQnG33u4nJAla+kDWHAuCtyA==", "052dab4ae274caf7c668ea0a": "I3qOdTvMd9zHoZxvIH+W85YI4ROIVUbeLFdbucoCMwYLsIvzKgNRaEp5lFNAsJZGBJPLpVkbX+yN8aT0L7d0WZ4xcXpmhC0Izfo9VjQVnnGfe/99EAV+BVZe6S9H2RAiyCRGN7XnHrjGtB0CBgdp012ILcw/C7tpZEtLHrs3ESZbJAs=", "e341ea287c9a14986f9c5a46": "e1f93GwfdKQu+lcbskyjOAQU1Y/swippewstDOhlQYpKZzXxQnVqfQj90FNBiFgrrylywByWG+QPrlcXn6npju0cnlPKpZfG+O6z+sZx+NlG0KFtVuYtJ++S3pUh8RJc1Rf+lJbLoCFt9OHDbHcX4keoWDIt0A==", "c5abc0586ab5e9172c458982": "lPozVJscQehX5wB0jUnKddpkf9x4gHb14HPsADYabPdHj2ualDczrMb/QteG25ma4N+W844BuawuN1pxtSygV9hnBO3h4RJlkAYsPPhL5vusM0G2OH8GjrpShWbxulH4XvtB+YRzYTuFX1L3EG41BKOCVpTnFwKkm32/Pcx5hJ5HEms0NH5n", "789d6cd413495d40fbb70060": "1zwPnQAFlAwRMqjLoxbDXmdvko/SNkpVrBboHkc6zyBzs/0gA0P2YSwTqrxpK4RjBRJKT3wTiqDt3gLa6vWGCx57dHO9hsHx76WEfXVp3aqjABH8EiGEaschu62Ls8NfMP3RdoAP", "73dfecb1d764e3f719cc8041": "3t60+9S3VLH4Sv5wOklfRCrRXeZVLtteUj1rPmrnF5+gKPHKYDd+baSSlGtanjEneVJrFfD+h23X8ZxeTnzcJVQYbVPBJRGooyqNkKukV0I0kdWELyFIzLDm9PAT6XfSrOnKb8aASSIKKwB+zq0Es1NAfTFAMbmhkfD/P+VVDRY4Z8wdxXYldJM8DoSSGYgfBIINTUL8ohENdayN9nw=", "3e0dc22a35e109393e107952": "l6bMXNrez3wZ5cECpEcBHq6b2MVyKuORWyPzbeHmR9z5OOSdEJHn9aSX81/w71nzOjMyJ3+iutEeuTmFOmUtJBgdewZwKEHv9MvmXVlYHr2N53F6SYn3Tw3issK1sXtDXIk+Ch/Ykn3+1x6wWEW/", "e2665d4b72015b2a2884e994": "zrpvooYZWfD+4fo5pU7bSSgda9h50zmRF3yKUTPxMTPqq0ZQXEQQ6JpPVESlE0NwbpiCVSHuiIJcyeutVylTahok9ELKRWbii9SZSmjVPbJMw81u2h3yefMYEAZXbEHY3W7jAYrX8u1rCqdY2Unx7MqVLkqSUWZPJfIxlnXjMo8T", "516f3a3d58b37b7107204eb2": "ZSKo4Xo3rLpSri6At0VebTPvHl4bi7ghtCdahUZEAZrf9vK+qGlF78WkMcsfxRCTHbEO6EhJ1deY676GEP7S3zVY9bZ0yIaroDYBqW6E4fOO0I04RGHofqc09sud3TazzIzZJPUWbBlsOJBK5/TctfhGcfO6Dq/x6iWI09w=", "fa75129d6390d204c588569f": "pZ2g3r9ojcvUhv24aFuMxk4f0oD85BfopvA+q9ZMBzv3AG/JIbErB1EOcrfexy1aT6vsS7QwoYPHLlqEkbS0kFdRVioV5UGy+Hko9V/4PCA1dzROpNXTSeMghgp6xIyyOZ9DNRqLeU0Za3ecBWYR", "3e93f76239e76afbf588fd33": "4oKAqTYY5YDlnwtbsiupi5s0hX9FhmtQ/dmxaiKorzWVWkO3qDnK6UQLVMNjTeV2RtkeqZDcFfCo6yR82GmitpjaafGjIBHKfQ53WRjXyOc3XwL3aj3SjdiKKHMLTthbEE0Th9YVEo7VYmWp08NxA+KkKTxwLN/CZg==", "19ab13e8d6bf84b1a5135489": "D8SBjtuZeElmjJTszutfz6xB9Ks5eU0Uc/6hhLwUV4U3OmdAsGsDtnfJH912h6c221j5BsmcBQVzcuf4OYUw1gUEdD3oxryQYThYZZC6K5oIGa5V7YgeSAiINFr3gbCYTt+JFoB3oOSd+GSadLfu4I3j5L3EGjY=", "8841e6cc5e33be9fc612b099": "NPSP2RTitQUN4gn/trTbXCC4ZiZkpwJtnJacEPSw/UtRzUWSlj8no2UQuacUZ+eR5Ol0i0rDHE7PT3kJh59CxWbUdcG9UkMyqwzf7uMb4pXQB24OC9h+UA5OlNGB13jxl2XgWfndrHwWLCd3", "b0ded4e856ead157e7433c30": "oWHjtt3GPhrJDUQMDnaKTDoCyjkutmBiGlQq/Y3G6dvIMYKL8igOe7PytL9hYDNpghKnBtRWVOeovFvFdZUH82Kbssbsb7S8ZNlC1/War5F9txi+f+V1WcGqLP70GCqA8bKJefeR7NrP7M9RIAoEurXFqduHUtmA1fiNVYD66h+iL7uokDn1T3c=", "2c66f16d5c2e973abff8d938": "EqZV0zRKJbcFBynVVsMv1QMdnN2PL/0MdXSCkdlP32sCMF4rIoGhOvFQmQl1ycEDmQklGafj5gRz2wG0R7fQcAmTI3PfNvJ/U241CPOkOpTzGYmq8pxQrRG4Bb88b+RC2sh7TezRXZawjRr8CTVsz1yOaIlE6frPiH9oHsap5n25azvknJkU5mbqlKxK66w8lQ==", "2519ceab7083e464bc4e73ea": "QFQK6f33SLr5Wtk/oaZUELB6Mc9fiG457Dqyz99WfDh7u8jLqlFHfjMzAZvC5bGZpGbCzmjd3hvjl6+6WlPHt9KQL2Ip7dwUT39JEe6XvPTJJEm5pJyMs1fsS5bdVLMSlLZgUO2l", "3319ebdef326bb6e8c5bdc16": "ikHyyTtyOvPO3SycpjZCu4c2oqHg+csFFf8ii/O1CNMddvHL6MnSBy3UVDi+HsgrPK27APL2v9LlpirXBm9WjyaoeQYg01xGNsA7N+Kj7x8/wuT6ieWwlHqzcbEB+DokIr/k2A==", "49c3e7e5da2c458ffcd72672": "cTqrV2dZrYvei9apgwiACuBVXzyDoV9YopojzUc4Ilby+NWxkp6ifucorvb1lgSorQUDy78m4+RkWf+FvS83fFWYp7Ll9dgGrBX1MebKQobh4VcRDs/0cWSm3B3Q/UKF/I6B9mp20CZyqb2ijhcRn2JxSZFcjV7WNYcZ4Q==", "3674526bf61827c899bf1936": "Wdz0JZb9d3sancw+xnuMGT1pkZvskBByRPY9/rPZBGFjlXjv4Rc5tmCyUAzv+XkjO0GPGWjGIvL9WigKMXOYzVwMEhLHZTJVZVgFdYqHdlhsON2zgILPBv6+dzaxOn80F75bLHHa9vNuBKVXVg32Wvm5sn227G2cH0kVKgSHkA==", "84616960bf762c7150bd21d7": "hnwKmEnWGSqC76tJAOmB/gUC59Zpq3nZd5savqUpy22o6ENuR1SOR9mPoekHa1/tBDQh9uHkLXxeJGf1UBTvvI91bnVgptfjRu+Ns4YsGS4IIWQ6/Jkl7L+pCb63EiFPpZPbfHssyThZX1j7ivOCTWY0G+/KiY1OO3TcEj+4TE2RTZ0nzqEs4oGnLVpnSg==", "ba416dd27ce6f9326fc2a7b1": "fOl0HuqlyaTo6fCL2pyngzrfxG+avrOLWiKPijYpWSO3TsQWFS5rRiZmm6TAGMisO8r0YyrDqcZ53uT8eESJNsDUK4ujX/b3SM6ncM6/LRWGgv4OQnUmUebOHiNlfnPT", "9ec31f2a1132db2810d86864": "YG0XJ8aGBbKugchgJdYB91JooiMwj1yzs0/8HrqbYaMxrwvuiXOYI0X+kCXUQL3IjP3BhmparA50GsajadxHjpFx6i2QONm0gSc0lexxWrYEbhi9Fyf/GO+wQEKyyLyk5KaFrw85TAnawkq3/A1kHRetNGvKdQR+TmNTRhhle0H81SHi9NTHcoXKwJyl2bZJdUU=", "a4e53e2ab64f5a288043a553": "raMdaM8kfTkySzWjT0ZCdDtqvF80X+Kyb60Aqz7nskDkm92CGAC/Y1ib+B2nnrDsWYfY0S5U4zCQwO2gFdCmgmDU9nXxcg3LIUEiUahmRbTyHo8LnZ2JitpcolKsXGIrSg0ZfJeihoHA5jjHkPK+SfdZFA==", "1fb45aaffcd7f5877b75fdfc": "E0rwvk1T98zt9D5UHOeUx0pLpH/tWJjrmrwC51JkxuoHfLsW6FD6v6AW9/vuFHSh6cdPusUqQtPEPtddm4LyNXVBRBG6ZHsyz7MUhcNeFepc8UsBLnX21GdEcolTAlfbPxN0ywGrY2OZLitUydM+d2KHLQQrE25KRQL6eonJrhYgXXRCL1o=", "396f420f26cef046d7a0f3b6": "wDBLLCwRlQ5H8N73iU/QEDKQ+wcjJOm11oHBwW2DRGMyGmScjeEiCQQijYLZ6LzCzpQQARZGJ9S6AeXQQmaDNXyzD1OK6iaWGL/+C0eWOmioc3pON4lxu/fzZN2/szmHgKY66Iqh9WWO5NomoGl+DEoG3u9k1wRq7q0=", "f868c4d792eda00550f0045d": "PMf9V6Shlnko13wCo/fIPqs8IVxDse1tJbWboowFtveDRzjpYiwjSTA2RuHKiNEXBMONKRpMdS3BJLE8FtMztxdBIJlEKM38j3+NUJloIQ84YnkzbZLth+u0t2/IT2kPkz284nWx0NuMTrXgtdUbEifJ65dG4ZdYkW75y7U1+PjjG/A="}};
+  var $ = function(id){return document.getElementById(id);};
+  var b64 = function(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;};
+  var hex = function(buf){return Array.prototype.map.call(new Uint8Array(buf),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');};
+  var toLatin = function(s){return s.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'').replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632;}).replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776;}).replace(/\s+/g,'');};
+  var tries = 0, lockUntil = 0;
+
+  // ---- SHA-256 (pure JS, used when crypto.subtle is unavailable) ----
+  var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var W=new Int32Array(64);
+  function sha256(m){
+    var l=m.length, n=((l+9+63)>>6)<<6, b=new Uint8Array(n); b.set(m); b[l]=0x80;
+    var bl=l*8; b[n-4]=bl>>>24; b[n-3]=bl>>>16; b[n-2]=bl>>>8; b[n-1]=bl; b[n-5]=(l/0x20000000)|0;
+    var h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+    for(var o=0;o<n;o+=64){
+      for(var i=0;i<16;i++) W[i]=(b[o+4*i]<<24)|(b[o+4*i+1]<<16)|(b[o+4*i+2]<<8)|b[o+4*i+3];
+      for(i=16;i<64;i++){var x=W[i-15],y=W[i-2];
+        W[i]=(((x>>>7)|(x<<25))^((x>>>18)|(x<<14))^(x>>>3))+W[i-16]+(((y>>>17)|(y<<15))^((y>>>19)|(y<<13))^(y>>>10))+W[i-7]|0;}
+      var a=h0,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7,bb=h1;
+      for(i=0;i<64;i++){
+        var t1=h+(((e>>>6)|(e<<26))^((e>>>11)|(e<<21))^((e>>>25)|(e<<7)))+((e&f)^(~e&g))+K[i]+W[i]|0;
+        var t2=(((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10)))+((a&bb)^(a&c)^(bb&c))|0;
+        h=g;g=f;f=e;e=d+t1|0;d=c;c=bb;bb=a;a=t1+t2|0;}
+      h0=h0+a|0;h1=h1+bb|0;h2=h2+c|0;h3=h3+d|0;h4=h4+e|0;h5=h5+f|0;h6=h6+g|0;h7=h7+h|0;
+    }
+    var r=new Uint8Array(32),hs=[h0,h1,h2,h3,h4,h5,h6,h7];
+    for(i=0;i<8;i++){r[4*i]=hs[i]>>>24;r[4*i+1]=hs[i]>>>16;r[4*i+2]=hs[i]>>>8;r[4*i+3]=hs[i];}
+    return r;
+  }
+  function cat(){var n=0,i;for(i=0;i<arguments.length;i++)n+=arguments[i].length;var r=new Uint8Array(n),o=0;for(i=0;i<arguments.length;i++){r.set(arguments[i],o);o+=arguments[i].length;}return r;}
+  function hmac(k,m){
+    if(k.length>64)k=sha256(k); var ip=new Uint8Array(64),op=new Uint8Array(64);
+    for(var i=0;i<64;i++){var v=i<k.length?k[i]:0;ip[i]=v^0x36;op[i]=v^0x5c;}
+    return sha256(cat(op,sha256(cat(ip,m))));
+  }
+  function pbkdf2JS(pw,salt,iter,len){
+    var out=new Uint8Array(len),blk=1,pos=0;
+    while(pos<len){
+      var u=hmac(pw,cat(salt,new Uint8Array([0,0,0,blk]))),t=u.slice();
+      for(var j=1;j<iter;j++){u=hmac(pw,u);for(var q=0;q<32;q++)t[q]^=u[q];}
+      out.set(t.slice(0,Math.min(32,len-pos)),pos);pos+=32;blk++;
+    }
+    return out;
+  }
+  async function derive(id){
+    var pw=new TextEncoder().encode(id), salt=b64(D.s);
+    try{
+      if(window.crypto&&crypto.subtle){
+        var base=await crypto.subtle.importKey('raw',pw,'PBKDF2',false,['deriveBits']);
+        return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:salt,iterations:D.i},base,512));
+      }
+    }catch(e){}
+    await new Promise(function(r){setTimeout(r,30);});
+    return pbkdf2JS(pw,salt,D.i,64);
+  }
+  async function lookup(id){
+    var bits=await derive(id);
+    var look=hex(sha256(bits.slice(32))).slice(0,24);
+    var rec=D.r[look];
+    if(!rec) return null;
+    var raw=b64(rec), key=bits.slice(0,32), iv=raw.slice(0,12), ct=raw.slice(12), pt=new Uint8Array(ct.length);
+    for(var c=0,p=0;p<ct.length;c++){
+      var ks=sha256(cat(key,iv,new Uint8Array([c>>>24,c>>>16,c>>>8,c])));
+      for(var i=0;i<32&&p<ct.length;i++,p++) pt[p]=ct[p]^ks[i];
+    }
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+
+  function message(t){
+    if(t===null) return null;
+    if(t>55) return ['m3','مبروك! أنت في الطريق الجميل المعتاد، وفالك الـ A+ 🌟'];
+    if(t>50) return ['m2','بطل! فالك A 💪'];
+    if(t>45) return ['m1','شُدّ حيلك، الأمور طيبة بإذن الله 👍'];
+    return ['m0','لا يزال أمامك الاختبار النهائي، اجتهد وبإذن الله تتحسن النتيجة.'];
+  }
+
+  var show=function(id){['pOath','pSec','pGrades'].forEach(function(x){$(x).classList.toggle('hide',x!==id);});};
+  $('yes').addEventListener('click',function(){show('pGrades');$('sub').textContent='أدخل رقمك الجامعي لعرض درجاتك';$('sid').focus();});
+  $('no').addEventListener('click',function(){show('pSec');});
+  $('back').addEventListener('click',function(){show('pOath');});
+
+  $('f').addEventListener('submit', async function(e){
+    e.preventDefault();
+    $('err').textContent=''; $('res').style.display='none';
+    if(Date.now()<lockUntil){ $('err').textContent='محاولات كثيرة، انتظر قليلاً ثم حاول مجدداً.'; return; }
+    var id = toLatin($('sid').value);
+    if(!/^\d{6,12}$/.test(id)){ $('err').textContent='الرجاء إدخال رقم جامعي صحيح (أرقام فقط).'; return; }
+    $('btn').disabled=true; $('btn').textContent='...';
+    try{
+      var r = await lookup(id);
+      if(!r){
+        tries++; if(tries>=5){ lockUntil=Date.now()+30000; tries=0; }
+        $('err').textContent='الرقم الجامعي غير موجود. تأكد منه وحاول مرة أخرى.';
+        return;
+      }
+      tries=0;
+      $('nm').textContent=r.n; $('m').textContent=r.m; $('q').textContent=r.q; $('p').textContent=r.p; $('t').textContent=r.t;
+      var mm = message(r.tv), box=$('msg');
+      if(mm){ box.className='msg '+mm[0]; box.textContent=mm[1]; box.style.display='block'; } else box.style.display='none';
+      $('res').style.display='block';
+    }catch(ex){ $('err').textContent='حدث خطأ، حاول مرة أخرى.'; }
+    finally{ $('btn').disabled=false; $('btn').textContent='عرض'; }
+  });
+})();
+</script>
+</body>
+</html>
